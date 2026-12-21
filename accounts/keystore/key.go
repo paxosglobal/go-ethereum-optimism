@@ -28,10 +28,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/paxosglobal/go-ethereum-optimism/accounts"
 	"github.com/paxosglobal/go-ethereum-optimism/common"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
+	"github.com/google/uuid"
 )
 
 const (

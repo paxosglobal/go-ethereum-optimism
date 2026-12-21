@@ -23,8 +23,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/fsnotify/fsnotify"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
+	"github.com/fsnotify/fsnotify"
 )
 
 type watcher struct {

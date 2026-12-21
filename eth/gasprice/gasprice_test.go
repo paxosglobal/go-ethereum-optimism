@@ -24,7 +24,6 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/holiman/uint256"
 	"github.com/paxosglobal/go-ethereum-optimism/common"
 	"github.com/paxosglobal/go-ethereum-optimism/consensus/beacon"
 	"github.com/paxosglobal/go-ethereum-optimism/consensus/ethash"
@@ -32,12 +31,12 @@ import (
 	"github.com/paxosglobal/go-ethereum-optimism/core"
 	"github.com/paxosglobal/go-ethereum-optimism/core/state"
 	"github.com/paxosglobal/go-ethereum-optimism/core/types"
-	"github.com/paxosglobal/go-ethereum-optimism/core/vm"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto/kzg4844"
 	"github.com/paxosglobal/go-ethereum-optimism/event"
 	"github.com/paxosglobal/go-ethereum-optimism/params"
 	"github.com/paxosglobal/go-ethereum-optimism/rpc"
+	"github.com/holiman/uint256"
 )
 
 const testHead = 32
@@ -241,7 +240,7 @@ func newTestBackend(t *testing.T, londonBlock *big.Int, cancunBlock *big.Int, pe
 	})
 
 	// Construct testing chain
-	chain, err := core.NewBlockChain(db, &core.CacheConfig{TrieCleanNoPrefetch: true}, gspec, nil, engine, vm.Config{}, nil)
+	chain, err := core.NewBlockChain(db, gspec, engine, &core.BlockChainConfig{NoPrefetch: true})
 	if err != nil {
 		t.Fatalf("Failed to create local chain, %v", err)
 	}

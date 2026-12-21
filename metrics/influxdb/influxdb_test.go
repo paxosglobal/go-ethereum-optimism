@@ -27,9 +27,9 @@ import (
 	"strings"
 	"testing"
 
-	influxdb2 "github.com/influxdata/influxdb-client-go/v2"
 	"github.com/paxosglobal/go-ethereum-optimism/metrics"
 	"github.com/paxosglobal/go-ethereum-optimism/metrics/internal"
+	influxdb2 "github.com/influxdata/influxdb-client-go/v2"
 )
 
 func TestMain(m *testing.M) {

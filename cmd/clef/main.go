@@ -35,8 +35,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mattn/go-colorable"
-	"github.com/mattn/go-isatty"
 	"github.com/paxosglobal/go-ethereum-optimism/accounts"
 	"github.com/paxosglobal/go-ethereum-optimism/accounts/keystore"
 	"github.com/paxosglobal/go-ethereum-optimism/cmd/utils"
@@ -56,6 +54,8 @@ import (
 	"github.com/paxosglobal/go-ethereum-optimism/signer/fourbyte"
 	"github.com/paxosglobal/go-ethereum-optimism/signer/rules"
 	"github.com/paxosglobal/go-ethereum-optimism/signer/storage"
+	"github.com/mattn/go-colorable"
+	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v2"
 )
 

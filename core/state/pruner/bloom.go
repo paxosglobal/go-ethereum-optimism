@@ -21,10 +21,10 @@ import (
 	"errors"
 	"os"
 
-	bloomfilter "github.com/holiman/bloomfilter/v2"
 	"github.com/paxosglobal/go-ethereum-optimism/common"
 	"github.com/paxosglobal/go-ethereum-optimism/core/rawdb"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
+	bloomfilter "github.com/holiman/bloomfilter/v2"
 )
 
 // stateBloomHash is used to convert a trie hash or contract code hash into a 64 bit mini hash.

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 
 	"github.com/paxosglobal/go-ethereum-optimism/common"
+	"github.com/paxosglobal/go-ethereum-optimism/core/tracing"
 	"github.com/paxosglobal/go-ethereum-optimism/core/vm"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
@@ -35,5 +36,5 @@ func EnsureCreate2Deployer(c *params.ChainConfig, timestamp uint64, db vm.StateD
 		return
 	}
 	log.Info("Setting Create2Deployer code", "address", create2DeployerAddress, "codeHash", create2DeployerCodeHash)
-	db.SetCode(create2DeployerAddress, create2DeployerCode)
+	db.SetCode(create2DeployerAddress, create2DeployerCode, tracing.CodeChangeUnspecified)
 }

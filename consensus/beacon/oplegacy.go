@@ -1,6 +1,7 @@
 package beacon
 
 import (
+	"context"
 	"fmt"
 	"math/big"
 
@@ -9,7 +10,6 @@ import (
 	"github.com/paxosglobal/go-ethereum-optimism/core/state"
 	"github.com/paxosglobal/go-ethereum-optimism/core/types"
 	"github.com/paxosglobal/go-ethereum-optimism/core/vm"
-	"github.com/paxosglobal/go-ethereum-optimism/rpc"
 )
 
 type OpLegacy struct{}
@@ -65,7 +65,7 @@ func (o *OpLegacy) Finalize(chain consensus.ChainHeaderReader, header *types.Hea
 	panic(fmt.Errorf("cannot finalize legacy block header: %s (num %d)", header.Hash(), header.Number))
 }
 
-func (o *OpLegacy) FinalizeAndAssemble(chain consensus.ChainHeaderReader, header *types.Header, state *state.StateDB, body *types.Body, receipts []*types.Receipt) (*types.Block, error) {
+func (o *OpLegacy) FinalizeAndAssemble(ctx context.Context, chain consensus.ChainHeaderReader, header *types.Header, state *state.StateDB, body *types.Body, receipts []*types.Receipt) (*types.Block, error) {
 	return nil, fmt.Errorf("cannot finalize and assemble for legacy block header: %s (num %d)", header.Hash(), header.Number)
 }
 
@@ -79,10 +79,6 @@ func (o *OpLegacy) SealHash(header *types.Header) common.Hash {
 
 func (o *OpLegacy) CalcDifficulty(chain consensus.ChainHeaderReader, time uint64, parent *types.Header) *big.Int {
 	return big.NewInt(0)
-}
-
-func (o *OpLegacy) APIs(chain consensus.ChainHeaderReader) []rpc.API {
-	return nil
 }
 
 func (o *OpLegacy) Close() error {

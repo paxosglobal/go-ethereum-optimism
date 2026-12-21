@@ -26,8 +26,8 @@ import (
 	"errors"
 	"fmt"
 
-	pcsc "github.com/gballet/go-libpcsclite"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
+	pcsc "github.com/gballet/go-libpcsclite"
 	"golang.org/x/crypto/pbkdf2"
 	"golang.org/x/text/unicode/norm"
 )
@@ -298,6 +298,10 @@ func (s *SecureChannelSession) decryptAPDU(data []byte) ([]byte, error) {
 	a, err := aes.NewCipher(s.sessionEncKey)
 	if err != nil {
 		return nil, err
+	}
+
+	if len(data) == 0 || len(data)%aes.BlockSize != 0 {
+		return nil, fmt.Errorf("invalid ciphertext length: %d", len(data))
 	}
 
 	ret := make([]byte, len(data))
