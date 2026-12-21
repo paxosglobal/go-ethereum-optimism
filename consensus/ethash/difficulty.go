@@ -19,8 +19,8 @@ package ethash
 import (
 	"math/big"
 
-	"github.com/holiman/uint256"
 	"github.com/paxosglobal/go-ethereum-optimism/core/types"
+	"github.com/holiman/uint256"
 )
 
 const (

@@ -27,7 +27,6 @@ import (
 	"github.com/paxosglobal/go-ethereum-optimism/core"
 	"github.com/paxosglobal/go-ethereum-optimism/core/rawdb"
 	"github.com/paxosglobal/go-ethereum-optimism/core/types"
-	"github.com/paxosglobal/go-ethereum-optimism/core/vm"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
 	"github.com/paxosglobal/go-ethereum-optimism/params"
 	"github.com/paxosglobal/go-ethereum-optimism/triedb"
@@ -217,7 +216,7 @@ func newTestBlockchain(blocks []*types.Block) *core.BlockChain {
 		if pregenerated {
 			panic("Requested chain generation outside of init")
 		}
-		chain, err := core.NewBlockChain(rawdb.NewMemoryDatabase(), nil, testGspec, nil, ethash.NewFaker(), vm.Config{}, nil)
+		chain, err := core.NewBlockChain(rawdb.NewMemoryDatabase(), testGspec, ethash.NewFaker(), nil)
 		if err != nil {
 			panic(err)
 		}

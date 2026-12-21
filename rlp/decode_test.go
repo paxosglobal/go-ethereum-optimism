@@ -28,8 +28,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/holiman/uint256"
 	"github.com/paxosglobal/go-ethereum-optimism/common/math"
+	"github.com/holiman/uint256"
 )
 
 func TestStreamKind(t *testing.T) {
@@ -350,7 +350,7 @@ func TestDecodeErrors(t *testing.T) {
 	}
 
 	if err := Decode(r, new(uint)); err != io.EOF {
-		t.Errorf("Decode(r, new(int)) error mismatch, got %q, want %q", err, io.EOF)
+		t.Errorf("Decode(r, new(uint)) error mismatch, got %q, want %q", err, io.EOF)
 	}
 }
 

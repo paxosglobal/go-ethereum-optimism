@@ -22,10 +22,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/google/uuid"
 	"github.com/paxosglobal/go-ethereum-optimism/accounts/keystore"
 	"github.com/paxosglobal/go-ethereum-optimism/cmd/utils"
 	"github.com/paxosglobal/go-ethereum-optimism/crypto"
+	"github.com/google/uuid"
 	"github.com/urfave/cli/v2"
 )
 

@@ -24,9 +24,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/mattn/go-colorable"
 	"github.com/paxosglobal/go-ethereum-optimism/common"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
+	"github.com/mattn/go-colorable"
 )
 
 func TestEncryption(t *testing.T) {

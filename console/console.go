@@ -30,13 +30,13 @@ import (
 	"syscall"
 
 	"github.com/dop251/goja"
-	"github.com/mattn/go-colorable"
 	"github.com/paxosglobal/go-ethereum-optimism/console/prompt"
 	"github.com/paxosglobal/go-ethereum-optimism/internal/jsre"
 	"github.com/paxosglobal/go-ethereum-optimism/internal/jsre/deps"
 	"github.com/paxosglobal/go-ethereum-optimism/internal/web3ext"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
 	"github.com/paxosglobal/go-ethereum-optimism/rpc"
+	"github.com/mattn/go-colorable"
 	"github.com/peterh/liner"
 )
 
@@ -282,7 +282,7 @@ func (c *Console) AutoCompleteInput(line string, pos int) (string, []string, str
 	for ; start > 0; start-- {
 		// Skip all methods and namespaces (i.e. including the dot)
 		c := line[start]
-		if c == '.' || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '1' && c <= '9') {
+		if c == '.' || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') {
 			continue
 		}
 		// We've hit an unexpected character, autocomplete form here

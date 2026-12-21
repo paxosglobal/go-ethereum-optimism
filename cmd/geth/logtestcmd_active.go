@@ -25,9 +25,9 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/holiman/uint256"
 	"github.com/paxosglobal/go-ethereum-optimism/common"
 	"github.com/paxosglobal/go-ethereum-optimism/log"
+	"github.com/holiman/uint256"
 	"github.com/urfave/cli/v2"
 )
 
